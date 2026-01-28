@@ -7,10 +7,14 @@
   import Loader from './shared/ui/Loader.svelte';
   import Header from './ui/Header.svelte';
   import Legend from './ui/Legend.svelte';
+  import Timeline from './ui/Timeline.svelte';
+  import type { Timeline as TimeLineModel } from './models/Timeline';
 
-  let loading: boolean = $state(true);
+  let loading = $state<boolean>(true);
+  let timelines = $state<Array<TimeLineModel>>([]);
+
   (async () => {
-    const timelines = await getTimelines();
+    timelines = await getTimelines();
     const [_paintings, _drawings, _letters] = await Promise.all([
       getPaintings(timelines),
       getDrawings(),
@@ -20,13 +24,15 @@
   })();
 
   let radialScale: ScaleLinear<number, number> | null = $state(null);
+  let isPeriodSelected: boolean = $state(false);
+  let selectedPeriod: number | null = $state(null);
 </script>
 
 <Header/>
 <main>
   {#if loading}
     <div class="loader-container">
-      <Loader/>
+      <Loader />
     </div>
   {:else}
     <div class="container">
@@ -36,7 +42,7 @@
       <section>
         <div class="row">
           <div class="col-0 col-md-2">
-            Timeline
+            <Timeline {timelines} bind:isPeriodSelected bind:selectedPeriod />
           </div>
           <div class="col-12 col-md-10">
             Grid

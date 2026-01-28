@@ -1,0 +1,41 @@
+:root {
+  /* Fonts */
+  --font-primary: 'Source Sans Pro', sans-serif;
+  --font-secondary: 'Libre Baskerville', serif;
+  --font-size: 1.8rem;
+
+  /* Grid */
+  --xl: 1400px;
+  --lg: 1025px;
+  --md: 768px;
+  --sm: 576px;
+  --gutter: 30px;
+  --container: var(--xl);
+
+  /* Colors */
+  --white: #FFFAFC;
+  --text: #160E13;
+
+  --secondary: #4D243D;
+  --secondary-pale: #BC5D9A;
+
+  /* Other */
+  --radius: 3px;
+
+  /* Transitions */
+  --ease-sine-in-duration: 100ms;
+  --ease-sine-in-timing: cubic-bezier(0.12, 0, 0.39, 0);
+
+  --ease-sine-out-duration: 150ms;
+  --ease-sine-out-timing: cubic-bezier(0.61, 1, 0.88, 1);
+}
+
+.ease-sine-in {
+  transition-duration: var(--ease-sine-in-duration);
+  transition-timing-function: var(--ease-sine-in-timing);
+}
+
+.ease-sine-out {
+  transition-duration: var(--ease-sine-out-duration);
+  transition-timing-function: var(--ease-sine-out-timing);
+}

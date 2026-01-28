@@ -1,0 +1,28 @@
+html {
+  font-size: 62.5%;
+  -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+*,
+::after,
+::before {
+  box-sizing: inherit;
+}
+body {
+  margin: 0;
+  font-family: var(--font-primary), serif;
+  font-size: var(--font-size);
+  line-height: 1.4;
+  font-weight: 300;
+  color: var(--text);
+  fill: var(--text);
+  background: var(--white);
+}
+section {
+  margin: 6rem 0;
+}
+
+.lessen {
+  opacity: 0.1;
+}

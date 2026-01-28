@@ -1,31 +1,37 @@
 <script lang="ts">
-import { getDrawings } from './api/getDrawings';
-import { getLetters } from './api/getLetters';
-import { getPaintings } from './api/getPaintings';
-import { getTimelines } from './api/getTimelines';
-import Loader from './shared/ui/Loader.svelte';
-import Header from './ui/Header.svelte';
+  import type { ScaleLinear } from 'd3-scale';
+  import { getDrawings } from './api/getDrawings';
+  import { getLetters } from './api/getLetters';
+  import { getPaintings } from './api/getPaintings';
+  import { getTimelines } from './api/getTimelines';
+  import Loader from './shared/ui/Loader.svelte';
+  import Header from './ui/Header.svelte';
+  import Legend from './ui/Legend.svelte';
 
-let loading: boolean = $state(true);
-(async () => {
-  const timelines = await getTimelines();
-  const [_paintings, _drawings, _letters] = await Promise.all([
-    getPaintings(timelines),
-    getDrawings(),
-    getLetters(),
-  ]);
-  loading = false;
-})();
+  let loading: boolean = $state(true);
+  (async () => {
+    const timelines = await getTimelines();
+    const [_paintings, _drawings, _letters] = await Promise.all([
+      getPaintings(timelines),
+      getDrawings(),
+      getLetters(),
+    ]);
+    loading = false;
+  })();
+
+  let radialScale: ScaleLinear<number, number> | null = $state(null);
 </script>
 
-<Header />
+<Header/>
 <main>
   {#if loading}
-  <div class="loader-container"><Loader /></div>
+    <div class="loader-container">
+      <Loader/>
+    </div>
   {:else}
     <div class="container">
       <section>
-        Legend
+        <Legend {radialScale}/>
       </section>
       <section>
         <div class="row">
@@ -46,7 +52,7 @@ let loading: boolean = $state(true);
 </main>
 
 <style>
-.loader-container {
-  text-align: center;
-}
+  .loader-container {
+    text-align: center;
+  }
 </style>

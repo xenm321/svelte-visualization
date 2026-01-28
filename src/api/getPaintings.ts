@@ -28,6 +28,7 @@ const mapPaintingDTOToPainting = (dto: Array<PaintingDTO>, timelines: Array<Time
     return {
       ...p,
       period: period,
+      area: p.widthCm && p.heightCm ? p.widthCm * p.heightCm : null
     }
   });
 };

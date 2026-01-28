@@ -11,4 +11,5 @@ export interface Painting {
   subject: string;
   imageLink: string;
   period: number | null;
+  area: number | null;
 }

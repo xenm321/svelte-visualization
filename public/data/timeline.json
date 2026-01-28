@@ -1,0 +1,56 @@
+[
+ {
+   "id": 1,
+   "startMonth": 4,
+   "startYear": 1881,
+   "endMonth": 10,
+   "endYear": 1883,
+   "city": "Etten, Drenthe and The Hague",
+   "country": "Netherlands"
+ },
+ {
+   "id": 2,
+   "startMonth": 11,
+   "startYear": 1883,
+   "endMonth": 1,
+   "endYear": 1886,
+   "city": "Nuenen and Antwerp",
+   "country": "Netherlands"
+ },
+ {
+   "id": 3,
+   "startMonth": 2,
+   "startYear": 1886,
+   "endMonth": 0,
+   "endYear": 1888,
+   "city": "Paris",
+   "country": "France"
+ },
+ {
+   "id": 4,
+   "startMonth": 1,
+   "startYear": 1888,
+   "endMonth": 3,
+   "endYear": 1889,
+   "city": "Arles",
+   "country": "France"
+ },
+ {
+   "id": 5,
+   "startMonth": 4,
+   "startYear": 1889,
+   "endMonth": 4,
+   "endYear": 1890,
+   "city": "Saint-Rémy",
+   "country": "France"
+ },
+ {
+   "id": 6,
+   "startMonth": 5,
+   "startYear": 1890,
+   "endMonth": 6,
+   "endYear": 1890,
+   "city": "Auvers-sur-Oise",
+   "country": "France"
+ }
+]

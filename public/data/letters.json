@@ -1,0 +1,602 @@
+[
+ {
+   "year": 1881,
+   "month": "January",
+   "numberOfLetters": 1
+ },
+ {
+   "year": 1881,
+   "month": "February",
+   "numberOfLetters": 1
+ },
+ {
+   "year": 1881,
+   "month": "March",
+   "numberOfLetters": 0
+ },
+ {
+   "year": 1881,
+   "month": "April",
+   "numberOfLetters": 3
+ },
+ {
+   "year": 1881,
+   "month": "May",
+   "numberOfLetters": 1
+ },
+ {
+   "year": 1881,
+   "month": "June",
+   "numberOfLetters": 1
+ },
+ {
+   "year": 1881,
+   "month": "July",
+   "numberOfLetters": 1
+ },
+ {
+   "year": 1881,
+   "month": "August",
+   "numberOfLetters": 2
+ },
+ {
+   "year": 1881,
+   "month": "September",
+   "numberOfLetters": 1
+ },
+ {
+   "year": 1881,
+   "month": "October",
+   "numberOfLetters": 5
+ },
+ {
+   "year": 1881,
+   "month": "November",
+   "numberOfLetters": 13
+ },
+ {
+   "year": 1881,
+   "month": "December",
+   "numberOfLetters": 5
+ },
+ {
+   "year": 1882,
+   "month": "January",
+   "numberOfLetters": 8
+ },
+ {
+   "year": 1882,
+   "month": "February",
+   "numberOfLetters": 3
+ },
+ {
+   "year": 1882,
+   "month": "March",
+   "numberOfLetters": 7
+ },
+ {
+   "year": 1882,
+   "month": "April",
+   "numberOfLetters": 8
+ },
+ {
+   "year": 1882,
+   "month": "May",
+   "numberOfLetters": 12
+ },
+ {
+   "year": 1882,
+   "month": "June",
+   "numberOfLetters": 7
+ },
+ {
+   "year": 1882,
+   "month": "July",
+   "numberOfLetters": 12
+ },
+ {
+   "year": 1882,
+   "month": "August",
+   "numberOfLetters": 7
+ },
+ {
+   "year": 1882,
+   "month": "September",
+   "numberOfLetters": 10
+ },
+ {
+   "year": 1882,
+   "month": "October",
+   "numberOfLetters": 8
+ },
+ {
+   "year": 1882,
+   "month": "November",
+   "numberOfLetters": 11
+ },
+ {
+   "year": 1882,
+   "month": "December",
+   "numberOfLetters": 8
+ },
+ {
+   "year": 1883,
+   "month": "January",
+   "numberOfLetters": 9
+ },
+ {
+   "year": 1883,
+   "month": "February",
+   "numberOfLetters": 16
+ },
+ {
+   "year": 1883,
+   "month": "March",
+   "numberOfLetters": 12
+ },
+ {
+   "year": 1883,
+   "month": "April",
+   "numberOfLetters": 5
+ },
+ {
+   "year": 1883,
+   "month": "May",
+   "numberOfLetters": 9
+ },
+ {
+   "year": 1883,
+   "month": "June",
+   "numberOfLetters": 10
+ },
+ {
+   "year": 1883,
+   "month": "July",
+   "numberOfLetters": 12
+ },
+ {
+   "year": 1883,
+   "month": "August",
+   "numberOfLetters": 10
+ },
+ {
+   "year": 1883,
+   "month": "September",
+   "numberOfLetters": 12
+ },
+ {
+   "year": 1883,
+   "month": "October",
+   "numberOfLetters": 10
+ },
+ {
+   "year": 1883,
+   "month": "November",
+   "numberOfLetters": 6
+ },
+ {
+   "year": 1883,
+   "month": "December",
+   "numberOfLetters": 11
+ },
+ {
+   "year": 1884,
+   "month": "January",
+   "numberOfLetters": 9
+ },
+ {
+   "year": 1884,
+   "month": "February",
+   "numberOfLetters": 4
+ },
+ {
+   "year": 1884,
+   "month": "March",
+   "numberOfLetters": 12
+ },
+ {
+   "year": 1884,
+   "month": "April",
+   "numberOfLetters": 2
+ },
+ {
+   "year": 1884,
+   "month": "May",
+   "numberOfLetters": 3
+ },
+ {
+   "year": 1884,
+   "month": "June",
+   "numberOfLetters": 2
+ },
+ {
+   "year": 1884,
+   "month": "July",
+   "numberOfLetters": 2
+ },
+ {
+   "year": 1884,
+   "month": "August",
+   "numberOfLetters": 3
+ },
+ {
+   "year": 1884,
+   "month": "September",
+   "numberOfLetters": 8
+ },
+ {
+   "year": 1884,
+   "month": "October",
+   "numberOfLetters": 4
+ },
+ {
+   "year": 1884,
+   "month": "November",
+   "numberOfLetters": 5
+ },
+ {
+   "year": 1884,
+   "month": "December",
+   "numberOfLetters": 5
+ },
+ {
+   "year": 1885,
+   "month": "January",
+   "numberOfLetters": 4
+ },
+ {
+   "year": 1885,
+   "month": "February",
+   "numberOfLetters": 2
+ },
+ {
+   "year": 1885,
+   "month": "March",
+   "numberOfLetters": 5
+ },
+ {
+   "year": 1885,
+   "month": "April",
+   "numberOfLetters": 9
+ },
+ {
+   "year": 1885,
+   "month": "May",
+   "numberOfLetters": 8
+ },
+ {
+   "year": 1885,
+   "month": "June",
+   "numberOfLetters": 5
+ },
+ {
+   "year": 1885,
+   "month": "July",
+   "numberOfLetters": 12
+ },
+ {
+   "year": 1885,
+   "month": "August",
+   "numberOfLetters": 8
+ },
+ {
+   "year": 1885,
+   "month": "September",
+   "numberOfLetters": 2
+ },
+ {
+   "year": 1885,
+   "month": "October",
+   "numberOfLetters": 5
+ },
+ {
+   "year": 1885,
+   "month": "November",
+   "numberOfLetters": 8
+ },
+ {
+   "year": 1885,
+   "month": "December",
+   "numberOfLetters": 5
+ },
+ {
+   "year": 1886,
+   "month": "January",
+   "numberOfLetters": 6
+ },
+ {
+   "year": 1886,
+   "month": "February",
+   "numberOfLetters": 11
+ },
+ {
+   "year": 1886,
+   "month": "March",
+   "numberOfLetters": 0
+ },
+ {
+   "year": 1886,
+   "month": "April",
+   "numberOfLetters": 0
+ },
+ {
+   "year": 1886,
+   "month": "May",
+   "numberOfLetters": 0
+ },
+ {
+   "year": 1886,
+   "month": "June",
+   "numberOfLetters": 0
+ },
+ {
+   "year": 1886,
+   "month": "July",
+   "numberOfLetters": 0
+ },
+ {
+   "year": 1886,
+   "month": "August",
+   "numberOfLetters": 1
+ },
+ {
+   "year": 1886,
+   "month": "September",
+   "numberOfLetters": 0
+ },
+ {
+   "year": 1886,
+   "month": "October",
+   "numberOfLetters": 2
+ },
+ {
+   "year": 1886,
+   "month": "November",
+   "numberOfLetters": 0
+ },
+ {
+   "year": 1886,
+   "month": "December",
+   "numberOfLetters": 0
+ },
+ {
+   "year": 1887,
+   "month": "January",
+   "numberOfLetters": 0
+ },
+ {
+   "year": 1887,
+   "month": "February",
+   "numberOfLetters": 0
+ },
+ {
+   "year": 1887,
+   "month": "March",
+   "numberOfLetters": 0
+ },
+ {
+   "year": 1887,
+   "month": "April",
+   "numberOfLetters": 0
+ },
+ {
+   "year": 1887,
+   "month": "May",
+   "numberOfLetters": 0
+ },
+ {
+   "year": 1887,
+   "month": "June",
+   "numberOfLetters": 0
+ },
+ {
+   "year": 1887,
+   "month": "July",
+   "numberOfLetters": 1
+ },
+ {
+   "year": 1887,
+   "month": "August",
+   "numberOfLetters": 0
+ },
+ {
+   "year": 1887,
+   "month": "September",
+   "numberOfLetters": 1
+ },
+ {
+   "year": 1887,
+   "month": "October",
+   "numberOfLetters": 1
+ },
+ {
+   "year": 1887,
+   "month": "November",
+   "numberOfLetters": 0
+ },
+ {
+   "year": 1887,
+   "month": "December",
+   "numberOfLetters": 1
+ },
+ {
+   "year": 1888,
+   "month": "January",
+   "numberOfLetters": 0
+ },
+ {
+   "year": 1888,
+   "month": "February",
+   "numberOfLetters": 4
+ },
+ {
+   "year": 1888,
+   "month": "March",
+   "numberOfLetters": 8
+ },
+ {
+   "year": 1888,
+   "month": "April",
+   "numberOfLetters": 11
+ },
+ {
+   "year": 1888,
+   "month": "May",
+   "numberOfLetters": 17
+ },
+ {
+   "year": 1888,
+   "month": "June",
+   "numberOfLetters": 16
+ },
+ {
+   "year": 1888,
+   "month": "July",
+   "numberOfLetters": 18
+ },
+ {
+   "year": 1888,
+   "month": "August",
+   "numberOfLetters": 18
+ },
+ {
+   "year": 1888,
+   "month": "September",
+   "numberOfLetters": 19
+ },
+ {
+   "year": 1888,
+   "month": "October",
+   "numberOfLetters": 22
+ },
+ {
+   "year": 1888,
+   "month": "November",
+   "numberOfLetters": 7
+ },
+ {
+   "year": 1888,
+   "month": "December",
+   "numberOfLetters": 4
+ },
+ {
+   "year": 1889,
+   "month": "January",
+   "numberOfLetters": 13
+ },
+ {
+   "year": 1889,
+   "month": "February",
+   "numberOfLetters": 3
+ },
+ {
+   "year": 1889,
+   "month": "March",
+   "numberOfLetters": 4
+ },
+ {
+   "year": 1889,
+   "month": "April",
+   "numberOfLetters": 8
+ },
+ {
+   "year": 1889,
+   "month": "May",
+   "numberOfLetters": 5
+ },
+ {
+   "year": 1889,
+   "month": "June",
+   "numberOfLetters": 4
+ },
+ {
+   "year": 1889,
+   "month": "July",
+   "numberOfLetters": 6
+ },
+ {
+   "year": 1889,
+   "month": "August",
+   "numberOfLetters": 1
+ },
+ {
+   "year": 1889,
+   "month": "September",
+   "numberOfLetters": 7
+ },
+ {
+   "year": 1889,
+   "month": "October",
+   "numberOfLetters": 6
+ },
+ {
+   "year": 1889,
+   "month": "November",
+   "numberOfLetters": 4
+ },
+ {
+   "year": 1889,
+   "month": "December",
+   "numberOfLetters": 6
+ },
+ {
+   "year": 1890,
+   "month": "January",
+   "numberOfLetters": 8
+ },
+ {
+   "year": 1890,
+   "month": "February",
+   "numberOfLetters": 7
+ },
+ {
+   "year": 1890,
+   "month": "March",
+   "numberOfLetters": 1
+ },
+ {
+   "year": 1890,
+   "month": "April",
+   "numberOfLetters": 2
+ },
+ {
+   "year": 1890,
+   "month": "May",
+   "numberOfLetters": 6
+ },
+ {
+   "year": 1890,
+   "month": "June",
+   "numberOfLetters": 0
+ },
+ {
+   "year": 1890,
+   "month": "July",
+   "numberOfLetters": 0
+ },
+ {
+   "year": 1890,
+   "month": "August",
+   "numberOfLetters": 0
+ },
+ {
+   "year": 1890,
+   "month": "September",
+   "numberOfLetters": 0
+ },
+ {
+   "year": 1890,
+   "month": "October",
+   "numberOfLetters": 0
+ },
+ {
+   "year": 1890,
+   "month": "November",
+   "numberOfLetters": 0
+ },
+ {
+   "year": 1890,
+   "month": "December",
+   "numberOfLetters": 0
+ }
+]

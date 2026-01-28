@@ -1,8 +1,9 @@
-import { mount } from 'svelte'
-import App from './App.svelte'
+import { mount } from 'svelte';
+import App from './App.svelte';
 
 const app = mount(App, {
+  // biome-ignore lint/style/noNonNullAssertion: <app exists always>
   target: document.getElementById('app')!,
-})
+});
 
-export default app
+export default app;

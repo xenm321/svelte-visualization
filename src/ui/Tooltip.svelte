@@ -39,7 +39,7 @@
     const right = x > svgWidth / 2 ? `${svgWidth - x + 10}px` : 'auto';
     const top = screenY < windowHeight - 330 ? `${y + 10}px` : `${y - 310}px`;
 
-    return `${left};${right};${top}`;
+    return `left: ${left};right: ${right};top:${top}`;
   });
 
   const imageStyles = $derived.by(() => {
@@ -60,10 +60,10 @@
 </script>
 
 <div
-    class="tooltip"
-    style={tooltipStyles}
-    in:fly={{ y: 10, duration: 200, delay: 200 }}
-    out:fade
+  class="tooltip"
+  style={tooltipStyles}
+  in:fly={{ y: 10, duration: 200, delay: 200 }}
+  out:fade
 >
   <div class="image" style={imageStyles}></div>
   <div class="metadata">

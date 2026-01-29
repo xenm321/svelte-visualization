@@ -79,8 +79,8 @@
       {@const a = monthScale(month) ?? 0}
       {@const isLessen = isPeriodSelected && !isMonthIncluded(timelines, selectedPeriod, i, year)}
       {@const rotate = a <= Math.PI / 2 || a >= (3 * Math.PI) / 2 ? radiansToDegrees(a) : radiansToDegrees(a) - 180}
-      {@const translateMonth = getTextTranslate(a, 30)}
-      {@const translateTooltip = getTextTranslate(a, 48)}
+      {@const translateMonth = getTextTranslate(30, a)}
+      {@const translateTooltip = getTextTranslate(48, a)}
       <line
         class:lessen={isLessen}
         x1="0"

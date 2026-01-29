@@ -12,6 +12,7 @@
   import { isYearIncluded } from '../utils/isYearIncluded';
   import { radiansToDegrees } from '../utils/radiansToDegrees';
   import Drawings from './Drawings.svelte';
+  import Letters from './Letters.svelte';
   import Paintings from './Paintings.svelte';
 
   let {
@@ -21,7 +22,6 @@
     radius,
     paintingAreaScale,
     paintings,
-    maxDrawings,
     drawings,
     letters,
     isTooltipVisible = $bindable(false),
@@ -39,7 +39,6 @@
     radius: number;
     paintingAreaScale: ScaleLinear<number, number>;
     paintings: Array<Painting>;
-    maxDrawings: number;
     drawings: Array<MonthDrawing>;
     letters: Array<Letter>;
     isTooltipVisible: boolean;
@@ -62,7 +61,7 @@
   };
 
   const getTextTranslate = (padding: number, a: number): [number, number] => {
-    return [(radius + 30) * Math.sin(a), -1 * (radius + 30) * Math.cos(a)];
+    return [(radius + padding) * Math.sin(a), -1 * (radius + padding) * Math.cos(a)];
   }
 </script>
 
@@ -93,16 +92,14 @@
       <text
         class="month-label"
         class:lessen={isLessen}
-        transform="translate({translateMonth[0]}, {translateMonth[1]})
-        rotate({rotate})"
+        transform="translate({translateMonth[0]}, {translateMonth[1]}) rotate({rotate})"
         text-anchor="middle"
         dominant-baseline="middle">{month.slice(0, 3)}
       </text>
       <text
         class="work-tooltip"
         class:visible={isWorkTooltipVisible}
-        transform="translate({translateTooltip[0]}, {translateTooltip[1]})
-        rotate({rotate})"
+        transform="translate({translateTooltip[0]}, {translateTooltip[1]}) rotate({rotate})"
         text-anchor="middle"
         dominant-baseline="middle"
       >
@@ -125,6 +122,15 @@
     <Drawings
       {timelines}
       {drawings}
+      {monthScale}
+      {radialScale}
+      {isPeriodSelected}
+      {selectedPeriod}
+      {year}
+    />
+    <Letters
+      {timelines}
+      {letters}
       {monthScale}
       {radialScale}
       {isPeriodSelected}

@@ -102,7 +102,6 @@
             {radius}
             {paintingAreaScale}
             paintings={paintings.filter((painting) => painting.year === year)}
-            {maxDrawings}
             drawings={yearlyDrawings.find((d) => d.year === year)?.months ?? yearlyDrawings[0].months}
             letters={letters.filter((letter) => letter.year === year)}
             bind:isTooltipVisible

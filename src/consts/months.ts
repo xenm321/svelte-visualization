@@ -12,3 +12,5 @@ export const MONTHS = [
   'November',
   'December',
 ] as const;
+
+export type Month = (typeof MONTHS)[number];

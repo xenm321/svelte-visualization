@@ -4,7 +4,11 @@
   import { getLetters } from './api/getLetters';
   import { getPaintings } from './api/getPaintings';
   import { getTimelines } from './api/getTimelines';
+  import type { Drawing } from './models/Drawing';
+  import type { Letter } from './models/Letter';
+  import type { Painting } from './models/Painting';
   import Loader from './shared/ui/Loader.svelte';
+  import Grid from './ui/Grid.svelte';
   import Header from './ui/Header.svelte';
   import Legend from './ui/Legend.svelte';
   import Timeline from './ui/Timeline.svelte';
@@ -12,6 +16,9 @@
 
   let loading = $state<boolean>(true);
   let timelines = $state<Array<TimeLineModel>>([]);
+  let paintings = $state<Array<Painting>>([]);
+  let drawings = $state<Array<Drawing>>([]);
+  let letters = $state<Array<Letter>>([]);
 
   (async () => {
     timelines = await getTimelines();
@@ -20,6 +27,9 @@
       getDrawings(),
       getLetters(),
     ]);
+    paintings = _paintings;
+    drawings = _drawings;
+    letters = _letters;
     loading = false;
   })();
 
@@ -32,7 +42,7 @@
 <main>
   {#if loading}
     <div class="loader-container">
-      <Loader />
+      <Loader/>
     </div>
   {:else}
     <div class="container">
@@ -42,16 +52,12 @@
       <section>
         <div class="row">
           <div class="col-0 col-md-2">
-            <Timeline {timelines} bind:isPeriodSelected bind:selectedPeriod />
+            <Timeline {timelines} bind:isPeriodSelected bind:selectedPeriod/>
           </div>
           <div class="col-12 col-md-10">
-            Grid
+            <Grid {paintings} {drawings} {isPeriodSelected} {selectedPeriod} bind:radialScale/>
           </div>
         </div>
-      </section>
-      <section>
-        Notes
-        Sources
       </section>
     </div>
   {/if}

@@ -1,3 +1,4 @@
+import type { Month } from '../consts/months';
 import type { PaintingDTO } from '../dto/PaintingDTO';
 import type { Painting } from '../models/Painting';
 import type { Timeline } from '../models/Timeline';
@@ -27,6 +28,7 @@ const mapPaintingDTOToPainting = (dto: Array<PaintingDTO>, timelines: Array<Time
     const period = getLastTimelineId(timelines, date);
     return {
       ...p,
+      month: p.month as Month,
       period: period,
       area: p.widthCm && p.heightCm ? p.widthCm * p.heightCm : null
     }

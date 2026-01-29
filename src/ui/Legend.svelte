@@ -1,10 +1,10 @@
 <script lang="ts">
-  import type { ScaleLinear } from 'd3-scale';
   import { SUBJECTS } from '../consts/subjects';
+  import { useAppContext } from '../context/appContext';
 
-  let {
-    radialScale
-  }: { radialScale: ScaleLinear<number, number> | null } = $props();
+  const { getRadialScale } = useAppContext();
+
+  const radialScale = $derived(getRadialScale());
 
   const lengths = [10, 25, 50] as const;
 </script>

@@ -1,20 +1,16 @@
 <script lang="ts">
   import { type ScaleTime, scaleTime } from 'd3-scale';
   import { timeFormat } from 'd3-time-format';
+  import { useAppContext } from '../context/appContext';
   import type { Timeline } from '../models/Timeline';
 
-  let {
-    timelines,
-    isPeriodSelected = $bindable<boolean>(false),
-    selectedPeriod = $bindable<number | null>(null)
-  }: {
-    timelines: Array<Timeline>,
-    isPeriodSelected?: boolean,
-    selectedPeriod?: number | null
-  } = $props();
+  let { timelines }: { timelines: Array<Timeline> } = $props();
+
+  const { getSelectedPeriod, setSelectedPeriod } = useAppContext();
 
   let height = $state(0);
 
+  const selectedPeriod = $derived(getSelectedPeriod());
   const startDate = $derived(timelines[0].startDate);
   const endDate = $derived(timelines[timelines.length - 1].endDate);
 
@@ -40,11 +36,10 @@
   }
 
   const handlePeriodSelection = (period: Timeline): void => {
-    if (!isPeriodSelected || selectedPeriod !== period.id) {
-      isPeriodSelected = true;
-      selectedPeriod = period.id;
+    if (!selectedPeriod || selectedPeriod.id !== period.id) {
+      setSelectedPeriod(period);
     } else {
-      isPeriodSelected = false;
+      setSelectedPeriod(null);
     }
   };
 
@@ -58,19 +53,19 @@
 
 <div class="timeline-container" bind:clientHeight={height}>
   {#each timelines as period}
-    {@const m = periodMetrics(period, timeScale)}
+    {@const periodMetric = periodMetrics(period, timeScale)}
     <div
         class="period-container"
         role="button"
         tabindex="0"
-        class:lessen={isPeriodSelected && selectedPeriod !== period.id}
-        style={m.style}
+        class:lessen={selectedPeriod !== null && selectedPeriod.id !== period.id}
+        style={periodMetric.style}
         onclick={() => handlePeriodSelection(period)}
         onkeydown={(e) => handleKeyDown(e, period)}
     >
       <div class="dates-container">
-        <div class="start-date">{m.startLabel}</div>
-        <div class="end-date">{m.endLabel}</div>
+        <div class="start-date">{periodMetric.startLabel}</div>
+        <div class="end-date">{periodMetric.endLabel}</div>
       </div>
       <div class="period"></div>
       <div class="location">

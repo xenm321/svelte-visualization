@@ -11,39 +11,36 @@
   import { GRID_ITEM_PADDING } from '../consts/grid';
   import { type Month, MONTHS } from '../consts/months';
   import { SUBJECTS } from '../consts/subjects';
+  import { useAppContext } from '../context/appContext';
   import type { Drawing } from '../models/Drawing';
   import type { Letter } from '../models/Letter';
   import type { Painting } from '../models/Painting';
-  import type { Timeline } from '../models/Timeline';
-  import type { TooltipMeta } from '../models/TooltipMeta';
-  import { getDefaultTooltipMeta } from '../utils/getDefaultTooltipMeta';
+  import { getLettersByYear } from '../utils/getLettersByYear';
+  import { getMonthlyDrawingsByYear } from '../utils/getMonthlyDrawingsByYear';
+  import { getPaintingsByYear } from '../utils/getPaintingsByYear';
   import { getYearlyDrawings } from '../utils/getYearlyDrawings';
   import { getNumColumns, getSvgWidth } from '../utils/svgLayout';
   import GridItem from './GridItem.svelte';
   import Tooltip from './Tooltip.svelte';
 
   let {
-    timelines,
     paintings,
     drawings,
-    letters,
-    radialScaleOuter = $bindable(null),
-    isPeriodSelected,
-    selectedPeriod
+    letters
   }: {
-    timelines: Array<Timeline>;
     paintings: Array<Painting>;
     drawings: Array<Drawing>;
     letters: Array<Letter>;
-    radialScaleOuter?: ScaleLinear<number, number> | null,
-    isPeriodSelected: boolean,
-    selectedPeriod: number | null
   } = $props();
+
+  const { setRadialScale, getTooltipMeta } = useAppContext();
 
   let windowWidth = $state(0);
   let windowHeight = $state(0);
 
   const years = range(1881, 1891);
+
+  const tooltipMeta = $derived(getTooltipMeta());
 
   const svgWidth = $derived(getSvgWidth(windowWidth));
   const numColumns = $derived(getNumColumns(windowWidth));
@@ -69,19 +66,16 @@
     .domain(MONTHS)
     .range([0, 2 * Math.PI - (2 * Math.PI) / 12]);
 
-  const radialScale: ScaleLinear<number, number> = $derived(scaleLinear().domain([0, maxDrawings]).range([0, 2 * radius]));
-
   const paintingAreaScale: ScaleLinear<number, number> = $derived(scaleLinear().domain([0, maxPaintingArea]).range([0, Math.PI * Math.pow(maxPaintingRadius, 2)]));
-
   const colorScale: ScaleOrdinal<string, string> = scaleOrdinal<string>().domain(SUBJECTS.map((d) => d.subject)).range(SUBJECTS.map((d) => d.color));
 
   $effect(() => {
-    radialScaleOuter = radialScale;
+    setRadialScale(scaleLinear().domain([0, maxDrawings]).range([0, 2 * radius]))
   });
 
-  // tooltip
-  let isTooltipVisible = $state(false);
-  let tooltipMeta: TooltipMeta = $state(getDefaultTooltipMeta());
+  const paintingsByYear = $derived(getPaintingsByYear(paintings));
+  const monthlyDrawingsByYear = $derived(getMonthlyDrawingsByYear(yearlyDrawings));
+  const lettersByYear = $derived(getLettersByYear(letters));
 </script>
 
 <svelte:window bind:innerWidth={windowWidth} bind:innerHeight={windowHeight}/>
@@ -101,23 +95,17 @@
             {year}
             {radius}
             {paintingAreaScale}
-            paintings={paintings.filter((painting) => painting.year === year)}
-            drawings={yearlyDrawings.find((d) => d.year === year)?.months ?? yearlyDrawings[0].months}
-            letters={letters.filter((letter) => letter.year === year)}
-            bind:isTooltipVisible
-            bind:tooltipMeta
-            {isPeriodSelected}
-            {selectedPeriod}
-            {radialScale}
+            paintings={paintingsByYear.get(year) ?? []}
+            drawings={monthlyDrawingsByYear.get(year) ?? []}
+            letters={lettersByYear.get(year) ?? []}
             {monthScale}
-            {timelines}
             {colorScale}
           />
         </g>
       {/each}
     </svg>
   {/if}
-  {#if isTooltipVisible}
+  {#if tooltipMeta}
     <Tooltip {...tooltipMeta} {svgWidth} {windowHeight}/>
   {/if}
 </div>

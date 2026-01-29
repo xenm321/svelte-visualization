@@ -4,7 +4,7 @@ import { loadJson } from '../shared/api/loadJson';
 
 export const getTimelines = async (): Promise<Array<Timeline>> => {
   try {
-    const data = await loadJson<Array<TimelineDTO>>('/data/timeline.json');
+    const data = await loadJson<Array<TimelineDTO>>('/data/timeline.json', 3);
     return mapTimelineDTOToTimeline(data);
   } catch {
     return Promise.resolve([]);

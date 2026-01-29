@@ -2,12 +2,13 @@
   import { type ScaleLinear, type ScaleOrdinal, type ScalePoint } from 'd3-scale';
   import { GRID_ITEM_PADDING } from '../consts/grid';
   import { type Month, MONTHS } from '../consts/months';
+  import { useAppContext } from '../context/appContext';
   import type { Letter } from '../models/Letter';
   import type { Painting } from '../models/Painting';
   import type { MonthDrawing } from '../models/RelatedDrawing';
-  import type { Timeline } from '../models/Timeline';
-  import type { TooltipMeta } from '../models/TooltipMeta';
-  import { getDefaultTooltipMeta } from '../utils/getDefaultTooltipMeta';
+  import { getNumberOfDrawingsByMonth } from '../utils/getNumberOfDrawingsByMonth';
+  import { getNumberOfLettersByMonth } from '../utils/getNumberOfLettersByMonth';
+  import { getNumberOfPaintingsByMonth } from '../utils/getNumberOfPaintingsByMonth';
   import { isMonthIncluded } from '../utils/isMonthIncluded';
   import { isYearIncluded } from '../utils/isYearIncluded';
   import { radiansToDegrees } from '../utils/radiansToDegrees';
@@ -24,13 +25,7 @@
     paintings,
     drawings,
     letters,
-    isTooltipVisible = $bindable(false),
-    tooltipMeta = $bindable(getDefaultTooltipMeta()),
-    isPeriodSelected,
-    selectedPeriod,
-    radialScale,
     monthScale,
-    timelines,
     colorScale
   }: {
     smWidth: number;
@@ -41,15 +36,17 @@
     paintings: Array<Painting>;
     drawings: Array<MonthDrawing>;
     letters: Array<Letter>;
-    isTooltipVisible: boolean;
-    tooltipMeta: TooltipMeta;
-    isPeriodSelected: boolean;
-    selectedPeriod: number | null;
-    radialScale: ScaleLinear<number, number>;
     monthScale: ScalePoint<Month>;
-    timelines: Array<Timeline>;
     colorScale: ScaleOrdinal<string, string>;
   } = $props();
+
+  const { getSelectedPeriod } = useAppContext();
+
+  const selectedPeriod = $derived(getSelectedPeriod());
+
+  const paintingsByMonth = $derived(getNumberOfPaintingsByMonth(paintings));
+  const drawingsByMonth = $derived(getNumberOfDrawingsByMonth(drawings));
+  const numberOfLettersByMonth = $derived(getNumberOfLettersByMonth(letters));
 
   let isWorkTooltipVisible = $state(false);
   const handleMouseEnter = (): void => {
@@ -77,7 +74,7 @@
     />
     {#each MONTHS as month, i}
       {@const a = monthScale(month) ?? 0}
-      {@const isLessen = isPeriodSelected && !isMonthIncluded(timelines, selectedPeriod, i, year)}
+      {@const isLessen = !isMonthIncluded(selectedPeriod, i, year)}
       {@const rotate = a <= Math.PI / 2 || a >= (3 * Math.PI) / 2 ? radiansToDegrees(a) : radiansToDegrees(a) - 180}
       {@const translateMonth = getTextTranslate(30, a)}
       {@const translateTooltip = getTextTranslate(48, a)}
@@ -103,9 +100,9 @@
         text-anchor="middle"
         dominant-baseline="middle"
       >
-        {paintings.filter((p) => p.month === month && p.year === year).length}p,
-        {drawings.find((d) => d.month === month)?.drawings.length ?? '-'}d,
-        {letters.find((l) => l.month === month && l.year === year)?.numberOfLetters ?? '-'}l
+        {paintingsByMonth.get(month) ?? 0}p,
+        {drawingsByMonth.get(month) ?? 0}d,
+        {numberOfLettersByMonth.get(month) ?? 0}l
       </text>
     {/each}
     <Paintings
@@ -113,33 +110,21 @@
       {paintings}
       {monthScale}
       {radius}
-      bind:isTooltipVisible
-      bind:tooltipMeta
-      {isPeriodSelected}
-      {selectedPeriod}
       {colorScale}
     />
     <Drawings
-      {timelines}
       {drawings}
       {monthScale}
-      {radialScale}
-      {isPeriodSelected}
-      {selectedPeriod}
       {year}
     />
     <Letters
-      {timelines}
       {letters}
       {monthScale}
-      {radialScale}
-      {isPeriodSelected}
-      {selectedPeriod}
       {year}
     />
   </g>
   <text
-    class:lessen={isPeriodSelected && !isYearIncluded(timelines, selectedPeriod, year)}
+    class:lessen={!isYearIncluded(selectedPeriod, year)}
     x={0}
     y={smHeight - 5}
     text-anchor="middle"

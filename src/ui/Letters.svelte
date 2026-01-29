@@ -1,37 +1,35 @@
 <script lang="ts">
-  import type { ScaleLinear, ScalePoint } from 'd3-scale';
+  import type { ScalePoint } from 'd3-scale';
   import { type Month, MONTHS } from '../consts/months';
+  import { useAppContext } from '../context/appContext';
   import type { Letter } from '../models/Letter';
-  import type { Timeline } from '../models/Timeline';
   import { isMonthIncluded } from '../utils/isMonthIncluded';
 
   const {
     letters,
     monthScale,
-    radialScale,
-    isPeriodSelected,
-    selectedPeriod,
-    year,
-    timelines
+    year
   } : {
     letters: Array<Letter>;
     monthScale: ScalePoint<Month>;
-    radialScale: ScaleLinear<number, number>;
-    isPeriodSelected: boolean;
-    selectedPeriod: number | null;
     year: number;
-    timelines: Array<Timeline>;
   } = $props();
+
+  const { getSelectedPeriod, getRadialScale } = useAppContext();
+
+  const selectedPeriod = $derived(getSelectedPeriod());
+  const radialScale = $derived(getRadialScale());
 </script>
 
 {#each MONTHS as month, i}
   {@const numberOfLetters = letters.find((l) => l.month === month)?.numberOfLetters ?? 0}
+  {@const scaleValue = radialScale?.(numberOfLetters) ?? 0}
   <line
-    class:lessen={isPeriodSelected && !isMonthIncluded(timelines, selectedPeriod, i, year)}
+    class:lessen={!isMonthIncluded(selectedPeriod, i, year)}
     x1={0}
     y1={0}
-    x2={radialScale(numberOfLetters) * Math.sin(monthScale(month) ?? 0)}
-    y2={radialScale(numberOfLetters) * Math.cos(monthScale(month) ?? 0)}
+    x2={scaleValue * Math.sin(monthScale(month) ?? 0)}
+    y2={scaleValue * Math.cos(monthScale(month) ?? 0)}
     stroke-width={2}
     stroke-linecap="round"
   />

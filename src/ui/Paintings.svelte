@@ -3,32 +3,27 @@
   import { type ScaleLinear, type ScaleOrdinal, type ScalePoint } from 'd3-scale';
   import { PAINTING_DEFAULT_RADIUS } from '../consts/grid';
   import type { Month } from '../consts/months';
+  import { useAppContext } from '../context/appContext';
   import type { Painting } from '../models/Painting';
   import type { PaintingSimulation } from '../models/PaintingSimulation';
-  import type { TooltipMeta } from '../models/TooltipMeta';
-  import { getDefaultTooltipMeta } from '../utils/getDefaultTooltipMeta';
 
   let {
     paintingAreaScale,
     paintings,
     monthScale,
     radius,
-    isTooltipVisible = $bindable(false),
-    tooltipMeta = $bindable(getDefaultTooltipMeta()),
-    isPeriodSelected,
-    selectedPeriod,
     colorScale
   }: {
     paintingAreaScale: ScaleLinear<number, number>;
     paintings: Array<Painting>;
     monthScale: ScalePoint<Month>;
     radius: number;
-    isTooltipVisible: boolean;
-    tooltipMeta: TooltipMeta;
-    isPeriodSelected: boolean;
-    selectedPeriod: number | null;
     colorScale: ScaleOrdinal<string, string>;
   } = $props();
+
+  const { getSelectedPeriod, setTooltipMeta } = useAppContext();
+
+  const selectedPeriod = $derived(getSelectedPeriod());
 
   let nodes: PaintingSimulation[] = $state([]);
   const simulation = forceSimulation<PaintingSimulation>();
@@ -66,8 +61,7 @@
     .alphaDecay(0.1);
 
   const handleMouseEnter = (e: MouseEvent, node: PaintingSimulation): void => {
-    isTooltipVisible = true;
-    tooltipMeta = {
+    setTooltipMeta({
       x: e.offsetX,
       y: e.offsetY,
       screenY: e.clientY,
@@ -80,12 +74,11 @@
       width: node.widthCm,
       height: node.heightCm,
       subject: node.subject,
-    };
+    });
   };
 
   const handleMouseLeave = () => {
-    isTooltipVisible = false;
-    tooltipMeta = getDefaultTooltipMeta();
+    setTooltipMeta(null);
   };
 </script>
 
@@ -93,7 +86,7 @@
   <circle
     class:watercolor={node.medium === 'watercolor'}
     class:print={node.medium === 'print'}
-    class:lessen={isPeriodSelected && node.period !== selectedPeriod}
+    class:lessen={selectedPeriod !== null && node.period !== selectedPeriod.id}
     cx={node.x}
     cy={node.y}
     r={node.area ? Math.sqrt(paintingAreaScale(node.area) / Math.PI) : PAINTING_DEFAULT_RADIUS}

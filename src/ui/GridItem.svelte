@@ -11,6 +11,7 @@
   import { isMonthIncluded } from '../utils/isMonthIncluded';
   import { isYearIncluded } from '../utils/isYearIncluded';
   import { radiansToDegrees } from '../utils/radiansToDegrees';
+  import Drawings from './Drawings.svelte';
   import Paintings from './Paintings.svelte';
 
   let {
@@ -121,6 +122,15 @@
       {selectedPeriod}
       {colorScale}
     />
+    <Drawings
+      {timelines}
+      {drawings}
+      {monthScale}
+      {radialScale}
+      {isPeriodSelected}
+      {selectedPeriod}
+      {year}
+    />
   </g>
   <text
     class:lessen={isPeriodSelected && !isYearIncluded(timelines, selectedPeriod, year)}
@@ -135,7 +145,7 @@
 <style>
   circle {
     fill: var(--white);
-    stroke: var(--text);
+    stroke: none;
   }
   line {
     stroke: var(--text);

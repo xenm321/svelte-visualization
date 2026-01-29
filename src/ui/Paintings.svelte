@@ -1,6 +1,6 @@
 <script lang="ts">
   import { forceCollide, forceSimulation, forceX, forceY } from 'd3-force';
-  import { scaleDivergingLog, type ScaleLinear, type ScaleOrdinal, type ScalePoint } from 'd3-scale';
+  import { type ScaleLinear, type ScaleOrdinal, type ScalePoint } from 'd3-scale';
   import { PAINTING_DEFAULT_RADIUS } from '../consts/grid';
   import type { Month } from '../consts/months';
   import type { Painting } from '../models/Painting';

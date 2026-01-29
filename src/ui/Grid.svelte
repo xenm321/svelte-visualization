@@ -5,6 +5,7 @@
   import type { Painting } from '../models/Painting';
   import { getYearlyDrawings } from '../utils/getYearlyDrawings';
   import { getNumColumns, getSvgWidth } from '../utils/svgLayout';
+  import Tooltip from './Tooltip.svelte';
 
   let {
     paintings,
@@ -22,7 +23,6 @@
 
   let windowWidth = $state(0);
   let windowHeight = $state(0);
-  let isTooltipVisible = $state(false);
 
   const years = range(1881, 1891);
 
@@ -45,6 +45,24 @@
     max(d.months, (i) => i.drawings.length)
   ));
 
+  // tooltip
+  let isTooltipVisible = $state(false);
+  let tooltipMeta = $state({
+    x: 0,
+    y: 0,
+    screenY: 0,
+    url: '',
+    title: '',
+    createdIn: '',
+    date: '',
+    medium: '',
+    currentLocation: '',
+    subject: '',
+    width: 0,
+    height: 0,
+  });
+
+
 </script>
 
 <svelte:window bind:innerWidth={windowWidth} bind:innerHeight={windowHeight}/>
@@ -58,12 +76,12 @@
             {(i % numColumns) * smWidth},
             {Math.floor(i / numColumns) * smHeight})"
         >
-          <rect x={0} y={0} width={smWidth} height={smHeight} />
+          <rect x={0} y={0} width={smWidth} height={smHeight}/>
         </g>
       {/each}
     </svg>
   {/if}
   {#if isTooltipVisible}
-    Tooltip
+    <Tooltip {...tooltipMeta} {svgWidth} {windowHeight} />
   {/if}
 </div>

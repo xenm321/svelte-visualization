@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { type ScaleLinear, type ScalePoint } from 'd3-scale';
+  import { type ScaleLinear, type ScaleOrdinal, type ScalePoint } from 'd3-scale';
   import { GRID_ITEM_PADDING } from '../consts/grid';
   import { type Month, MONTHS } from '../consts/months';
   import type { Letter } from '../models/Letter';
@@ -11,14 +11,14 @@
   import { isMonthIncluded } from '../utils/isMonthIncluded';
   import { isYearIncluded } from '../utils/isYearIncluded';
   import { radiansToDegrees } from '../utils/radiansToDegrees';
+  import Paintings from './Paintings.svelte';
 
-  const {
+  let {
     smWidth,
     smHeight,
     year,
     radius,
     paintingAreaScale,
-    paintingDefaultRadius,
     paintings,
     maxDrawings,
     drawings,
@@ -29,14 +29,14 @@
     selectedPeriod,
     radialScale,
     monthScale,
-    timelines
+    timelines,
+    colorScale
   }: {
     smWidth: number;
     smHeight: number;
     year: number;
     radius: number;
     paintingAreaScale: ScaleLinear<number, number>;
-    paintingDefaultRadius: number;
     paintings: Array<Painting>;
     maxDrawings: number;
     drawings: Array<MonthDrawing>;
@@ -48,9 +48,10 @@
     radialScale: ScaleLinear<number, number>;
     monthScale: ScalePoint<Month>;
     timelines: Array<Timeline>;
+    colorScale: ScaleOrdinal<string, string>;
   } = $props();
 
-  let isWorkTooltipVisible = false;
+  let isWorkTooltipVisible = $state(false);
   const handleMouseEnter = (): void => {
     isWorkTooltipVisible = true;
   };
@@ -109,6 +110,17 @@
         {letters.find((l) => l.month === month && l.year === year)?.numberOfLetters ?? '-'}l
       </text>
     {/each}
+    <Paintings
+      {paintingAreaScale}
+      {paintings}
+      {monthScale}
+      {radius}
+      bind:isTooltipVisible
+      bind:tooltipMeta
+      {isPeriodSelected}
+      {selectedPeriod}
+      {colorScale}
+    />
   </g>
   <text
     class:lessen={isPeriodSelected && !isYearIncluded(timelines, selectedPeriod, year)}
@@ -119,3 +131,31 @@
     {year}
   </text>
 </g>
+
+<style>
+  circle {
+    fill: var(--white);
+    stroke: var(--text);
+  }
+  line {
+    stroke: var(--text);
+    stroke-opacity: 0.2;
+    &.lessen {
+      opacity: 0;
+    }
+  }
+  .month-label,
+  .work-tooltip {
+    font-size: 1.4rem;
+  }
+  .work-tooltip {
+    opacity: 0;
+    transition: opacity 200ms ease;
+    &.visible {
+      opacity: 1;
+    }
+  }
+  text {
+    pointer-events: none;
+  }
+</style>

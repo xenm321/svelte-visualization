@@ -1,8 +1,16 @@
 <script lang="ts">
   import { max, range } from 'd3-array';
-  import { scaleLinear, type ScaleLinear, type ScalePoint, scalePoint } from 'd3-scale';
+  import {
+    scaleLinear,
+    type ScaleLinear,
+    type ScaleOrdinal,
+    scaleOrdinal,
+    type ScalePoint,
+    scalePoint
+  } from 'd3-scale';
   import { GRID_ITEM_PADDING } from '../consts/grid';
   import { type Month, MONTHS } from '../consts/months';
+  import { SUBJECTS } from '../consts/subjects';
   import type { Drawing } from '../models/Drawing';
   import type { Letter } from '../models/Letter';
   import type { Painting } from '../models/Painting';
@@ -49,7 +57,6 @@
   const maxPaintingArea = $derived(max(paintings, (d) => d.area) ?? 0);
 
   const maxPaintingRadius = 10;
-  const paintingDefaultRadius = 3;
 
   const yearlyDrawings = $derived(getYearlyDrawings(years, drawings));
 
@@ -65,6 +72,8 @@
   const radialScale: ScaleLinear<number, number> = $derived(scaleLinear().domain([0, maxDrawings]).range([0, 2 * radius]));
 
   const paintingAreaScale: ScaleLinear<number, number> = $derived(scaleLinear().domain([0, maxPaintingArea]).range([0, Math.PI * Math.pow(maxPaintingRadius, 2)]));
+
+  const colorScale: ScaleOrdinal<string, string> = scaleOrdinal<string>().domain(SUBJECTS.map((d) => d.subject)).range(SUBJECTS.map((d) => d.color));
 
   $effect(() => {
     radialScaleOuter = radialScale;
@@ -92,7 +101,6 @@
             {year}
             {radius}
             {paintingAreaScale}
-            {paintingDefaultRadius}
             paintings={paintings.filter((painting) => painting.year === year)}
             {maxDrawings}
             drawings={yearlyDrawings.find((d) => d.year === year)?.months ?? yearlyDrawings[0].months}
@@ -104,6 +112,7 @@
             {radialScale}
             {monthScale}
             {timelines}
+            {colorScale}
           />
         </g>
       {/each}

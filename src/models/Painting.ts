@@ -1,8 +1,10 @@
+import type { Month } from '../consts/months';
+
 export interface Painting {
   title: string;
   createdIn: string;
   year: number;
-  month: string;
+  month: Month | '';
   currentLocation: string;
   medium: string;
   monthIndex: number;

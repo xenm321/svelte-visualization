@@ -1,22 +1,33 @@
 <script lang="ts">
   import { max, range } from 'd3-array';
-  import { scaleLinear, type ScaleLinear } from 'd3-scale';
+  import { scaleLinear, type ScaleLinear, type ScalePoint, scalePoint } from 'd3-scale';
+  import { GRID_ITEM_PADDING } from '../consts/grid';
+  import { type Month, MONTHS } from '../consts/months';
   import type { Drawing } from '../models/Drawing';
+  import type { Letter } from '../models/Letter';
   import type { Painting } from '../models/Painting';
+  import type { Timeline } from '../models/Timeline';
+  import type { TooltipMeta } from '../models/TooltipMeta';
+  import { getDefaultTooltipMeta } from '../utils/getDefaultTooltipMeta';
   import { getYearlyDrawings } from '../utils/getYearlyDrawings';
   import { getNumColumns, getSvgWidth } from '../utils/svgLayout';
+  import GridItem from './GridItem.svelte';
   import Tooltip from './Tooltip.svelte';
 
   let {
+    timelines,
     paintings,
     drawings,
-    radialScale = $bindable(null),
+    letters,
+    radialScaleOuter = $bindable(null),
     isPeriodSelected,
     selectedPeriod
   }: {
-    paintings: Painting[];
+    timelines: Array<Timeline>;
+    paintings: Array<Painting>;
     drawings: Array<Drawing>;
-    radialScale?: ScaleLinear<number, number> | null,
+    letters: Array<Letter>;
+    radialScaleOuter?: ScaleLinear<number, number> | null,
     isPeriodSelected: boolean,
     selectedPeriod: number | null
   } = $props();
@@ -33,36 +44,35 @@
   const smHeight = $derived(smWidth + 40);
   const svgHeight = $derived(numRows * smHeight);
 
+  const radius = $derived((smWidth - 2 * GRID_ITEM_PADDING) / 2);
+
   const maxPaintingArea = $derived(max(paintings, (d) => d.area) ?? 0);
 
   const maxPaintingRadius = 10;
   const paintingDefaultRadius = 3;
-  const paintingAreaScale = $derived(scaleLinear().domain([0, maxPaintingArea]).range([0, Math.PI * Math.pow(maxPaintingRadius, 2)]));
 
   const yearlyDrawings = $derived(getYearlyDrawings(years, drawings));
 
   const maxDrawings = $derived(max(yearlyDrawings, (d) =>
     max(d.months, (i) => i.drawings.length)
-  ));
+  ) ?? 0);
+
+  // scales
+  const monthScale: ScalePoint<Month> = scalePoint<Month>()
+    .domain(MONTHS)
+    .range([0, 2 * Math.PI - (2 * Math.PI) / 12]);
+
+  const radialScale: ScaleLinear<number, number> = $derived(scaleLinear().domain([0, maxDrawings]).range([0, 2 * radius]));
+
+  const paintingAreaScale: ScaleLinear<number, number> = $derived(scaleLinear().domain([0, maxPaintingArea]).range([0, Math.PI * Math.pow(maxPaintingRadius, 2)]));
+
+  $effect(() => {
+    radialScaleOuter = radialScale;
+  });
 
   // tooltip
   let isTooltipVisible = $state(false);
-  let tooltipMeta = $state({
-    x: 0,
-    y: 0,
-    screenY: 0,
-    url: '',
-    title: '',
-    createdIn: '',
-    date: '',
-    medium: '',
-    currentLocation: '',
-    subject: '',
-    width: 0,
-    height: 0,
-  });
-
-
+  let tooltipMeta: TooltipMeta = $state(getDefaultTooltipMeta());
 </script>
 
 <svelte:window bind:innerWidth={windowWidth} bind:innerHeight={windowHeight}/>
@@ -72,16 +82,34 @@
     <svg width={svgWidth} height={svgHeight}>
       {#each years as year, i}
         <g
-            transform="translate(
-            {(i % numColumns) * smWidth},
-            {Math.floor(i / numColumns) * smHeight})"
+          transform="translate(
+          {(i % numColumns) * smWidth},
+          {Math.floor(i / numColumns) * smHeight})"
         >
-          <rect x={0} y={0} width={smWidth} height={smHeight}/>
+          <GridItem
+            {smWidth}
+            {smHeight}
+            {year}
+            {radius}
+            {paintingAreaScale}
+            {paintingDefaultRadius}
+            paintings={paintings.filter((painting) => painting.year === year)}
+            {maxDrawings}
+            drawings={yearlyDrawings.find((d) => d.year === year)?.months ?? yearlyDrawings[0].months}
+            letters={letters.filter((letter) => letter.year === year)}
+            bind:isTooltipVisible
+            bind:tooltipMeta
+            {isPeriodSelected}
+            {selectedPeriod}
+            {radialScale}
+            {monthScale}
+            {timelines}
+          />
         </g>
       {/each}
     </svg>
   {/if}
   {#if isTooltipVisible}
-    <Tooltip {...tooltipMeta} {svgWidth} {windowHeight} />
+    <Tooltip {...tooltipMeta} {svgWidth} {windowHeight}/>
   {/if}
 </div>

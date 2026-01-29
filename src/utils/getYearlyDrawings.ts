@@ -1,13 +1,6 @@
-import { type Month, MONTHS } from '../consts/months';
+import { MONTHS } from '../consts/months';
 import type { Drawing } from '../models/Drawing';
-
-interface RelatedDrawing {
-  year: number;
-  months: {
-    month: Month;
-    drawings: Array<Drawing>;
-  }[]
-}
+import type { RelatedDrawing } from '../models/RelatedDrawing';
 
 export const getYearlyDrawings = (years: Array<number>, drawings: Array<Drawing>) => {
   const yearlyDrawings: Array<RelatedDrawing> = [];

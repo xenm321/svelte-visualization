@@ -55,7 +55,15 @@
             <Timeline {timelines} bind:isPeriodSelected bind:selectedPeriod/>
           </div>
           <div class="col-12 col-md-10">
-            <Grid {paintings} {drawings} {isPeriodSelected} {selectedPeriod} bind:radialScale/>
+            <Grid
+              {timelines}
+              {paintings}
+              {drawings}
+              {letters}
+              {isPeriodSelected}
+              {selectedPeriod}
+              bind:radialScaleOuter={radialScale}
+            />
           </div>
         </div>
       </section>

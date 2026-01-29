@@ -2,10 +2,12 @@ import type { Timeline } from '../models/Timeline';
 
 export const isMonthIncluded = (
   timelines: Timeline[],
-  selectedPeriod: number,
+  selectedPeriod: number | null,
   month: number,
   year: number
 ): boolean => {
+  if (!selectedPeriod) return false;
+
   const relatedPeriod = timelines.find((period) => period.id === selectedPeriod);
   if (!relatedPeriod) return false;
 

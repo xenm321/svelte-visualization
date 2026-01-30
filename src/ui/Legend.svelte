@@ -19,7 +19,7 @@
       <div class="color-legend">
         <h3>Color</h3>
         <ul>
-          {#each SUBJECTS as subject}
+          {#each SUBJECTS as subject (subject.subject)}
             <li>
               <span class="color" style="background-color: {subject.color}"></span>
               <span class="label">{subject.subject}</span>
@@ -55,7 +55,7 @@
     <div class="length-legend">
       <ul>
         {#if radialScale}
-          {#each lengths as length}
+          {#each lengths as length (length)}
             <li>
               <span class="bar" style="width: {radialScale(length)}px"></span>
               <span class="label">{length}</span>

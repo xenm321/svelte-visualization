@@ -21,7 +21,7 @@
   const radialScale = $derived(getRadialScale());
 </script>
 
-{#each MONTHS as month, i}
+{#each MONTHS as month, i (month)}
   {@const numberOfLetters = letters.find((l) => l.month === month)?.numberOfLetters ?? 0}
   {@const scaleValue = radialScale?.(numberOfLetters) ?? 0}
   <line

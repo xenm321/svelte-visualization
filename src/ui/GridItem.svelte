@@ -72,7 +72,7 @@
       onmouseenter={handleMouseEnter}
       onmouseleave={handleMouseLeave}
     />
-    {#each MONTHS as month, i}
+    {#each MONTHS as month, i (month)}
       {@const a = monthScale(month) ?? 0}
       {@const isLessen = !isMonthIncluded(selectedPeriod, i, year)}
       {@const rotate =

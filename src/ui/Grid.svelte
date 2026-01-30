@@ -93,7 +93,7 @@
 <div class="viz-container">
   {#if svgWidth && svgHeight}
     <svg width={svgWidth} height={svgHeight}>
-      {#each years as year, i}
+      {#each years as year, i (year)}
         <g
           transform="translate(
           {(i % numColumns) * smWidth},

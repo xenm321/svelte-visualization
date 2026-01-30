@@ -52,7 +52,7 @@
 </script>
 
 <div class="timeline-container" bind:clientHeight={height}>
-  {#each timelines as period}
+  {#each timelines as period (period.id)}
     {@const periodMetric = periodMetrics(period, timeScale)}
     <div
       class="period-container"

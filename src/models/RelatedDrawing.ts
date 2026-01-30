@@ -8,5 +8,5 @@ export interface MonthDrawing {
 
 export interface RelatedDrawing {
   year: number;
-  months: Array<MonthDrawing>
+  months: Array<MonthDrawing>;
 }

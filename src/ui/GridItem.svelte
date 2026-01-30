@@ -59,7 +59,7 @@
 
   const getTextTranslate = (padding: number, a: number): [number, number] => {
     return [(radius + padding) * Math.sin(a), -1 * (radius + padding) * Math.cos(a)];
-  }
+  };
 </script>
 
 <g transform="translate({smWidth / 2}, 0)">
@@ -75,7 +75,10 @@
     {#each MONTHS as month, i}
       {@const a = monthScale(month) ?? 0}
       {@const isLessen = !isMonthIncluded(selectedPeriod, i, year)}
-      {@const rotate = a <= Math.PI / 2 || a >= (3 * Math.PI) / 2 ? radiansToDegrees(a) : radiansToDegrees(a) - 180}
+      {@const rotate =
+        a <= Math.PI / 2 || a >= (3 * Math.PI) / 2
+          ? radiansToDegrees(a)
+          : radiansToDegrees(a) - 180}
       {@const translateMonth = getTextTranslate(30, a)}
       {@const translateTooltip = getTextTranslate(48, a)}
       <line
@@ -91,7 +94,8 @@
         class:lessen={isLessen}
         transform="translate({translateMonth[0]}, {translateMonth[1]}) rotate({rotate})"
         text-anchor="middle"
-        dominant-baseline="middle">{month.slice(0, 3)}
+        dominant-baseline="middle"
+        >{month.slice(0, 3)}
       </text>
       <text
         class="work-tooltip"
@@ -105,23 +109,9 @@
         {numberOfLettersByMonth.get(month) ?? 0}l
       </text>
     {/each}
-    <Paintings
-      {paintingAreaScale}
-      {paintings}
-      {monthScale}
-      {radius}
-      {colorScale}
-    />
-    <Drawings
-      {drawings}
-      {monthScale}
-      {year}
-    />
-    <Letters
-      {letters}
-      {monthScale}
-      {year}
-    />
+    <Paintings {paintingAreaScale} {paintings} {monthScale} {radius} {colorScale} />
+    <Drawings {drawings} {monthScale} {year} />
+    <Letters {letters} {monthScale} {year} />
   </g>
   <text
     class:lessen={!isYearIncluded(selectedPeriod, year)}

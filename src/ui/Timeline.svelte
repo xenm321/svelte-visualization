@@ -30,10 +30,10 @@
 
     return {
       style: `top:${top}px; height:${height}px;`,
-      startLabel: timeFormat("%b %Y")(start),
-      endLabel: timeFormat("%b %Y")(endLabel)
+      startLabel: timeFormat('%b %Y')(start),
+      endLabel: timeFormat('%b %Y')(endLabel)
     };
-  }
+  };
 
   const handlePeriodSelection = (period: Timeline): void => {
     if (!selectedPeriod || selectedPeriod.id !== period.id) {
@@ -44,24 +44,24 @@
   };
 
   const handleKeyDown = (e: KeyboardEvent, period: Timeline): void => {
-    if (e.key === "Enter" || e.key === " ") {
+    if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
       handlePeriodSelection(period);
     }
-  }
+  };
 </script>
 
 <div class="timeline-container" bind:clientHeight={height}>
   {#each timelines as period}
     {@const periodMetric = periodMetrics(period, timeScale)}
     <div
-        class="period-container"
-        role="button"
-        tabindex="0"
-        class:lessen={selectedPeriod !== null && selectedPeriod.id !== period.id}
-        style={periodMetric.style}
-        onclick={() => handlePeriodSelection(period)}
-        onkeydown={(e) => handleKeyDown(e, period)}
+      class="period-container"
+      role="button"
+      tabindex="0"
+      class:lessen={selectedPeriod !== null && selectedPeriod.id !== period.id}
+      style={periodMetric.style}
+      onclick={() => handlePeriodSelection(period)}
+      onkeydown={(e) => handleKeyDown(e, period)}
     >
       <div class="dates-container">
         <div class="start-date">{periodMetric.startLabel}</div>

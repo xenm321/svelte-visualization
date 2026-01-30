@@ -10,7 +10,7 @@
   import type { Painting } from '../models/Painting';
   import type { Timeline } from '../models/Timeline';
 
-  let { children } : { children?: Snippet<[AppData]> } = $props();
+  let { children }: { children?: Snippet<[AppData]> } = $props();
 
   let loading = $state<boolean>(true);
   let timelines = $state<Array<Timeline>>([]);
@@ -23,7 +23,7 @@
     const [_paintings, _drawings, _letters] = await Promise.all([
       getPaintings(timelines),
       getDrawings(),
-      getLetters(),
+      getLetters()
     ]);
     paintings = _paintings;
     drawings = _drawings;
@@ -31,7 +31,6 @@
     loading = false;
   })();
 </script>
-
 
 {@render children?.({
   loading,

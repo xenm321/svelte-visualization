@@ -6,5 +6,5 @@ export const SUBJECTS = [
   { subject: 'still life', color: '#C3864E' },
   { subject: 'landscape', color: '#4BBFA7' },
   { subject: 'cityscape - building', color: '#3E5B6D' },
-  { subject: 'other', color: '#7C797B' },
+  { subject: 'other', color: '#7C797B' }
 ] as const;

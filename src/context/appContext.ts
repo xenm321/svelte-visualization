@@ -23,7 +23,9 @@ export function provideAppContext(ctx: AppContext) {
 export function useAppContext(): AppContext {
   const ctx = getContext<AppContext>(APP_CONTEXT_KEY);
   if (!ctx) {
-    throw new Error('AppContext is not provided. Call provideAppContext() in an ancestor component.');
+    throw new Error(
+      'AppContext is not provided. Call provideAppContext() in an ancestor component.'
+    );
   }
   return ctx;
 }

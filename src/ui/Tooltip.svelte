@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { fly, fade } from "svelte/transition";
-  import { SUBJECTS } from "../consts/subjects";
+  import { fly, fade } from 'svelte/transition';
+  import { SUBJECTS } from '../consts/subjects';
 
   const {
     x,
@@ -43,9 +43,7 @@
   });
 
   const imageStyles = $derived.by(() => {
-    const imageWidth = width === null
-      ? '300px'
-      : `${(300 * width) / height}px`;
+    const imageWidth = width === null ? '300px' : `${(300 * width) / height}px`;
 
     return `background-image: url(${url}); width: ${imageWidth}px;`;
   });
@@ -56,15 +54,9 @@
 
     return `background-color: ${color}`;
   });
-
 </script>
 
-<div
-  class="tooltip"
-  style={tooltipStyles}
-  in:fly={{ y: 10, duration: 200, delay: 200 }}
-  out:fade
->
+<div class="tooltip" style={tooltipStyles} in:fly={{ y: 10, duration: 200, delay: 200 }} out:fade>
   <div class="image" style={imageStyles}></div>
   <div class="metadata">
     <div class="subject" style={subjectStyles}></div>
@@ -73,7 +65,7 @@
     <div class="medium">medium: {medium}</div>
     <div class="current-location">{currentLocation}</div>
     <div class="dimensions">
-      {width !== null ? `${width} x ${height} cm` : ""}
+      {width !== null ? `${width} x ${height} cm` : ''}
     </div>
   </div>
 </div>

@@ -12,7 +12,7 @@
 <h2>How to read this visualization</h2>
 <div class="row">
   <div class="col-12 col-md-4">
-    <img src="./assets/legend-circle.svg" alt="How to read the visualization"/>
+    <img src="./assets/legend-circle.svg" alt="How to read the visualization" />
   </div>
   <div class="col-12 col-md-4">
     <div class="circles-legend-container">
@@ -48,8 +48,8 @@
   </div>
   <div class="col-12 col-md-4">
     <p>
-      The length of the purple bars is proportional to the number of letters
-      written, and the area behind visualizes the number of drawings.
+      The length of the purple bars is proportional to the number of letters written, and the area
+      behind visualizes the number of drawings.
     </p>
     <h3>Length of the purple bars and areas</h3>
     <div class="length-legend">

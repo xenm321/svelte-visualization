@@ -5,9 +5,9 @@ export const getPaintingsByYear = (paintings: Array<Painting>): Map<number, Arra
   for (const painting of paintings) {
     const current = result.get(painting.year);
     if (current) {
-      current.push(painting)
+      current.push(painting);
     } else {
-      result.set(painting.year, [painting])
+      result.set(painting.year, [painting]);
     }
   }
   return result;

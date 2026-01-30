@@ -19,6 +19,6 @@ export const getNumColumns = (windowWidth: number): number => {
     case windowWidth <= 900 && windowWidth > 600:
       return 2;
     default:
-      return 1
+      return 1;
   }
 };

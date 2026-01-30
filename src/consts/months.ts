@@ -10,7 +10,7 @@ export const MONTHS = [
   'September',
   'October',
   'November',
-  'December',
+  'December'
 ] as const;
 
 export type Month = (typeof MONTHS)[number];

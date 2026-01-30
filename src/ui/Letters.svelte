@@ -9,7 +9,7 @@
     letters,
     monthScale,
     year
-  } : {
+  }: {
     letters: Array<Letter>;
     monthScale: ScalePoint<Month>;
     year: number;

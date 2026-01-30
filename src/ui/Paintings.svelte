@@ -41,17 +41,21 @@
   simulation
     .force(
       'x',
-      forceX<PaintingSimulation>((d) => d.month !== '' ? radius * Math.sin(monthScale(d.month) ?? 0) : 0).strength(0.5)
+      forceX<PaintingSimulation>((d) =>
+        d.month !== '' ? radius * Math.sin(monthScale(d.month) ?? 0) : 0
+      ).strength(0.5)
     )
     .force(
       'y',
-      forceY<PaintingSimulation>((d) => d.month !== '' ? -1 * radius * Math.cos(monthScale(d.month) ?? 0) : 0).strength(0.5)
+      forceY<PaintingSimulation>((d) =>
+        d.month !== '' ? -1 * radius * Math.cos(monthScale(d.month) ?? 0) : 0
+      ).strength(0.5)
     )
     .force(
       'collide',
       forceCollide<PaintingSimulation>()
         .radius((d) =>
-          d.widthCm === null && d.heightCm === null || d.area === null
+          (d.widthCm === null && d.heightCm === null) || d.area === null
             ? PAINTING_DEFAULT_RADIUS + 1
             : Math.sqrt(paintingAreaScale(d.area) / Math.PI) + 1
         )
@@ -73,7 +77,7 @@
       currentLocation: node.currentLocation,
       width: node.widthCm,
       height: node.heightCm,
-      subject: node.subject,
+      subject: node.subject
     });
   };
 

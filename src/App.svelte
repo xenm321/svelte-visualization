@@ -1,5 +1,5 @@
 <script lang="ts">
-  import AppContextProvider from './context/AppContextProvider.svelte';
+  import AppContextProvider from './providers/AppContextProvider.svelte';
   import AppDataProvider from './providers/AppDataProvider.svelte';
   import Loader from './shared/ui/Loader.svelte';
   import Grid from './ui/Grid.svelte';
@@ -10,7 +10,7 @@
 
 <AppDataProvider>
   {#snippet children(data)}
-    <Header/>
+    <Header />
     <main>
       {#if data.loading}
         <div class="loader-container">
@@ -28,7 +28,11 @@
                   <Timeline timelines={data.timelines} />
                 </div>
                 <div class="col-12 col-md-10">
-                  <Grid paintings={data.paintings} drawings={data.drawings} letters={data.letters} />
+                  <Grid
+                    paintings={data.paintings}
+                    drawings={data.drawings}
+                    letters={data.letters}
+                  />
                 </div>
               </div>
             </section>

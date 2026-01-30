@@ -12,10 +12,14 @@
   }
 
   @keyframes spin {
-    to { transform: rotate(360deg); }
+    to {
+      transform: rotate(360deg);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .loader { animation: none; }
+    .loader {
+      animation: none;
+    }
   }
 </style>

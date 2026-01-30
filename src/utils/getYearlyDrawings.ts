@@ -11,13 +11,12 @@ export const getYearlyDrawings = (years: Array<number>, drawings: Array<Drawing>
       relatedDrawings.months.push({
         month: month,
         drawings: drawings.filter(
-          (drawing) =>
-            drawing.year === year.toString() && drawing.month === month
-        ),
+          (drawing) => drawing.year === year.toString() && drawing.month === month
+        )
       });
     });
     yearlyDrawings.push(relatedDrawings);
   });
 
   return yearlyDrawings;
-}
+};

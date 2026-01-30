@@ -10,7 +10,7 @@
     drawings,
     monthScale,
     year
-  } : {
+  }: {
     drawings: Array<MonthDrawing>;
     monthScale: ScalePoint<Month>;
     year: number;
@@ -27,10 +27,7 @@
     .curve(curveCatmullRomClosed);
 </script>
 
-<path
-  class:lessen={!isYearIncluded(selectedPeriod, year)}
-  d={lineGenerator(drawings)}
-/>
+<path class:lessen={!isYearIncluded(selectedPeriod, year)} d={lineGenerator(drawings)} />
 
 <style>
   path {

@@ -57,20 +57,30 @@
 
   const yearlyDrawings = $derived(getYearlyDrawings(years, drawings));
 
-  const maxDrawings = $derived(max(yearlyDrawings, (d) =>
-    max(d.months, (i) => i.drawings.length)
-  ) ?? 0);
+  const maxDrawings = $derived(
+    max(yearlyDrawings, (d) => max(d.months, (i) => i.drawings.length)) ?? 0
+  );
 
   // scales
   const monthScale: ScalePoint<Month> = scalePoint<Month>()
     .domain(MONTHS)
     .range([0, 2 * Math.PI - (2 * Math.PI) / 12]);
 
-  const paintingAreaScale: ScaleLinear<number, number> = $derived(scaleLinear().domain([0, maxPaintingArea]).range([0, Math.PI * Math.pow(maxPaintingRadius, 2)]));
-  const colorScale: ScaleOrdinal<string, string> = scaleOrdinal<string>().domain(SUBJECTS.map((d) => d.subject)).range(SUBJECTS.map((d) => d.color));
+  const paintingAreaScale: ScaleLinear<number, number> = $derived(
+    scaleLinear()
+      .domain([0, maxPaintingArea])
+      .range([0, Math.PI * Math.pow(maxPaintingRadius, 2)])
+  );
+  const colorScale: ScaleOrdinal<string, string> = scaleOrdinal<string>()
+    .domain(SUBJECTS.map((d) => d.subject))
+    .range(SUBJECTS.map((d) => d.color));
 
   $effect(() => {
-    setRadialScale(scaleLinear().domain([0, maxDrawings]).range([0, 2 * radius]))
+    setRadialScale(
+      scaleLinear()
+        .domain([0, maxDrawings])
+        .range([0, 2 * radius])
+    );
   });
 
   const paintingsByYear = $derived(getPaintingsByYear(paintings));
@@ -78,7 +88,7 @@
   const lettersByYear = $derived(getLettersByYear(letters));
 </script>
 
-<svelte:window bind:innerWidth={windowWidth} bind:innerHeight={windowHeight}/>
+<svelte:window bind:innerWidth={windowWidth} bind:innerHeight={windowHeight} />
 
 <div class="viz-container">
   {#if svgWidth && svgHeight}
@@ -106,6 +116,6 @@
     </svg>
   {/if}
   {#if tooltipMeta}
-    <Tooltip {...tooltipMeta} {svgWidth} {windowHeight}/>
+    <Tooltip {...tooltipMeta} {svgWidth} {windowHeight} />
   {/if}
 </div>

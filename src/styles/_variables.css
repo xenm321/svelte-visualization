@@ -13,11 +13,11 @@
   --container: var(--xl);
 
   /* Colors */
-  --white: #FFFAFC;
-  --text: #160E13;
+  --white: #fffafc;
+  --text: #160e13;
 
-  --secondary: #4D243D;
-  --secondary-pale: #BC5D9A;
+  --secondary: #4d243d;
+  --secondary-pale: #bc5d9a;
 
   /* Other */
   --radius: 3px;

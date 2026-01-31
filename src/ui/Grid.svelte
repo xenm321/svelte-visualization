@@ -21,6 +21,7 @@
   import { getYearlyDrawings } from '../utils/getYearlyDrawings';
   import { getNumColumns, getSvgWidth } from '../utils/svgLayout';
   import GridItem from './GridItem.svelte';
+  // import PaintingsCanvas from './PaintingsCanvas.svelte';
   import Tooltip from './Tooltip.svelte';
 
   let {
@@ -114,6 +115,17 @@
         </g>
       {/each}
     </svg>
+    <!--<PaintingsCanvas
+      width={svgWidth}
+      height={svgHeight}
+      {paintings}
+      {radius}
+      {monthScale}
+      {paintingAreaScale}
+      {years}
+      {colorScale}
+      {numColumns}
+    />-->
   {/if}
   {#if tooltipMeta}
     <Tooltip {...tooltipMeta} {svgWidth} {windowHeight} />

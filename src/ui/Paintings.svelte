@@ -86,7 +86,7 @@
   };
 </script>
 
-{#each nodes as node (node.title)}
+{#each nodes as node, i (i)}
   <circle
     class:watercolor={node.medium === 'watercolor'}
     class:print={node.medium === 'print'}
